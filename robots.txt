@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dandankong95.github.io/dandan-2027-luck/sitemap.xml
