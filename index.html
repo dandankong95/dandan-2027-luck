@@ -123,6 +123,7 @@ body{
 
 .screen{display:none}
 .screen.active{display:block;animation:rise .42s cubic-bezier(.22,.68,.32,1) both}
+#s-intro.active{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 150px)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ── 인트로 ── */
@@ -130,7 +131,6 @@ body{
 .moon{width:118px;height:118px;border-radius:50%;position:relative;z-index:1;
   background:radial-gradient(circle at 34% 30%, #FFF8E8 0%, #F4E2BE 42%, #E3C79A 68%, #C9A874 100%);
   box-shadow:0 0 0 1px rgba(255,248,232,.5) inset, 0 0 26px rgba(232,198,138,.45);
-  animation:float 7s ease-in-out infinite;
 }
 .moon-wrap{position:relative}
 .moon-wrap::before{content:"";position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
@@ -140,7 +140,6 @@ body{
 .moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:rgba(190,158,110,.22)}
 .moon::before{width:20px;height:20px;top:30px;left:26px}
 .moon::after{width:12px;height:12px;bottom:28px;right:30px;box-shadow:0 -20px 0 6px rgba(190,158,110,.16)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
 .eyebrow{text-align:center;font-size:12px;letter-spacing:.22em;color:var(--gold);margin:0 0 10px}
 h1{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(28px,8.6vw,36px);line-height:1.32;text-align:center;margin:0 0 12px;letter-spacing:-.01em}
@@ -166,8 +165,8 @@ h1 .gold{color:var(--gold)}
 
 /* ── 진행 ── */
 .progress{display:flex;align-items:center;gap:10px;margin:2px 0 18px}
-.progress .bar{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.progress .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--peach),var(--gold));transition:width .45s ease}
+.progress .bar{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;display:block}
+.progress .fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--peach),var(--gold));box-shadow:0 0 10px rgba(232,198,138,.5);transition:width .45s ease}
 .progress .num{font-size:11px;letter-spacing:.14em;color:var(--ink-dim)}
 
 .step-title{font-family:"Gowun Batang",serif;font-weight:700;font-size:22px;margin:0 0 6px;line-height:1.4}
@@ -317,7 +316,7 @@ h1 .gold{color:var(--gold)}
   <section class="screen" id="s-zodiac">
     <div class="progress"><span class="num">STEP 1 / 2</span><span class="bar"><span class="fill" style="width:34%"></span></span></div>
     <h2 class="step-title">내 띠를 골라 주세요</h2>
-    <p class="step-sub">태어난 해의 띠를 누르면 돼요. (연도를 몰라도 괜찮아요)</p>
+    <p class="step-sub">태어난 해의 띠를 눌러 주세요.<br><span style="font-size:12px;color:#8E82A3">띠 아래 숫자는 연도 뒤 두 자리예요</span></p>
     <div class="zodiac-grid" id="zodiacGrid"></div>
     <p class="hint">띠를 고르면 바로 첫 질문이 나와요</p>
   </section>
