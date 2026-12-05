@@ -127,10 +127,15 @@ body{
 
 /* ── 인트로 ── */
 .moon-wrap{display:flex;justify-content:center;margin:6px 0 10px}
-.moon{width:118px;height:118px;border-radius:50%;position:relative;
+.moon{width:118px;height:118px;border-radius:50%;position:relative;z-index:1;
   background:radial-gradient(circle at 34% 30%, #FFF8E8 0%, #F4E2BE 42%, #E3C79A 68%, #C9A874 100%);
-  box-shadow:0 0 0 1px rgba(255,248,232,.5) inset, 0 0 42px rgba(232,198,138,.5), 0 0 90px rgba(232,198,138,.24);
+  box-shadow:0 0 0 1px rgba(255,248,232,.5) inset, 0 0 26px rgba(232,198,138,.45);
   animation:float 7s ease-in-out infinite;
+}
+.moon-wrap{position:relative}
+.moon-wrap::before{content:"";position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(232,198,138,.28) 0%, rgba(232,198,138,.12) 38%, rgba(232,198,138,0) 68%);
 }
 .moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:rgba(190,158,110,.22)}
 .moon::before{width:20px;height:20px;top:30px;left:26px}
@@ -174,7 +179,7 @@ h1 .gold{color:var(--gold)}
   border:1px solid rgba(255,255,255,.09);background:var(--card);border-radius:16px;color:var(--ink);
   font-family:inherit;font-size:12.5px;cursor:pointer;transition:all .18s ease}
 .z .e{font-size:23px;line-height:1;filter:saturate(.85)}
-.z .y{font-size:9.5px;color:#9C90AE;letter-spacing:.02em}
+.z .y{font-size:8.5px;color:#9C90AE;letter-spacing:.02em;white-space:nowrap}
 .z:active{transform:scale(.96)}
 .z.sel{border-color:var(--gold);background:rgba(232,198,138,.14);box-shadow:0 0 0 1px rgba(232,198,138,.35), 0 8px 22px rgba(232,198,138,.12)}
 .z.sel .y{color:#E4CE9E}
@@ -213,8 +218,10 @@ h1 .gold{color:var(--gold)}
 }
 .card::before{content:"";position:absolute;top:-60px;right:-50px;width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle,rgba(232,198,138,.24),transparent 68%);pointer-events:none}
-.card .zodiac-line{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:#D7CBE4;margin-bottom:14px}
-.card .zodiac-line .e{font-size:19px}
+.card .zodiac-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px}
+.card .zodiac-line .e{font-size:22px;line-height:1}
+.card .zodiac-line .zn{font-size:12.5px;letter-spacing:.12em;color:#E9D9B8}
+.card .zodiac-desc{font-size:12px;line-height:1.72;color:#B9ABC9;text-align:center;margin:0 auto 16px;max-width:20em}
 
 .ring{display:flex;justify-content:center;position:relative;margin:2px 0 6px}
 .ring svg{width:158px;height:158px;transform:rotate(-90deg)}
@@ -236,7 +243,7 @@ h1 .gold{color:var(--gold)}
   background:rgba(23,17,38,.42);border:1px solid rgba(255,255,255,.08)}
 .stat .k{flex:0 0 auto;font-size:11px;letter-spacing:.1em;color:#B7A9C8;min-width:64px}
 .stat .v{font-size:14px;color:#FBF1DF;font-weight:700;display:flex;align-items:center;gap:8px}
-.sw{width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.5) inset, 0 0 12px currentColor}
+.sw{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25) inset, 0 0 10px currentColor;flex:0 0 16px}
 
 .quote{margin:0 0 6px;padding:16px 16px 16px 18px;border-left:2px solid var(--gold);border-radius:0 14px 14px 0;
   background:rgba(232,198,138,.08);font-size:14.5px;line-height:1.72;color:#F4EADB}
@@ -269,6 +276,7 @@ h1 .gold{color:var(--gold)}
 .disc a{color:#A99CBB}
 .foot{text-align:center;font-size:10.5px;color:#6F6484;margin:14px 0 0;letter-spacing:.05em}
 
+.hint{text-align:center;font-size:11.5px;color:#7E7294;margin:22px 0 0;letter-spacing:.02em}
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
   background:rgba(248,240,226,.96);color:#2A1E10;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;
   box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:all .28s ease;z-index:50;white-space:nowrap}
@@ -311,6 +319,7 @@ h1 .gold{color:var(--gold)}
     <h2 class="step-title">내 띠를 골라 주세요</h2>
     <p class="step-sub">태어난 해의 띠를 누르면 돼요. (연도를 몰라도 괜찮아요)</p>
     <div class="zodiac-grid" id="zodiacGrid"></div>
+    <p class="hint">띠를 고르면 바로 첫 질문이 나와요</p>
   </section>
 
   <!-- ③ 질문 -->
@@ -319,6 +328,7 @@ h1 .gold{color:var(--gold)}
     <h2 class="step-title" id="qTitle">질문</h2>
     <p class="step-sub">제일 마음 가까운 걸 골라 주세요.</p>
     <div class="opts" id="opts"></div>
+    <p class="hint">세 문항이 끝나면 결과 카드가 나와요</p>
   </section>
 
   <!-- ④ 로딩 -->
@@ -338,7 +348,8 @@ h1 .gold{color:var(--gold)}
     </div>
 
     <div class="card" id="resultCard">
-      <div class="zodiac-line"><span class="e" id="rEmoji">🐷</span><span id="rZodiac">돼지띠</span></div>
+      <div class="zodiac-line"><span class="e" id="rEmoji">🐷</span><span class="zn" id="rZodiac">돼지띠</span></div>
+      <p class="zodiac-desc" id="rDesc">돼지띠는 타고난 복과 재물복이 좋아요.</p>
       <div class="ring">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
@@ -418,29 +429,29 @@ h1 .gold{color:var(--gold)}
 
   /* ───────────────── 데이터 ───────────────── */
   var ZODIACS = [
-    {key:"rat",   e:"🐭", name:"쥐띠",   years:"1960·72·84·96·08·20", base:78,
+    {key:"rat",   e:"🐭", name:"쥐띠",   years:"60·72·84·96·08·20", base:78,
      line:"쥐띠는 원래 감이 빠른 부자 체질이에요. 2027년은 미(未)토가 재물 창고를 다져 주는 해라, 작게 시작한 부업이 두 달 만에 모양을 갖춰요."},
-    {key:"ox",    e:"🐮", name:"소띠",   years:"1961·73·85·97·09·21", base:75,
+    {key:"ox",    e:"🐮", name:"소띠",   years:"61·73·85·97·09·21", base:75,
      line:"소띠는 느려도 한 번 잡은 돈은 놓치지 않아요. 2027년은 묵혀 둔 노력에 값이 붙는 해, 3월과 9월에 정산의 기쁨이 찾아와요."},
-    {key:"tiger", e:"🐯", name:"호랑이띠", years:"1962·74·86·98·10·22", base:80,
+    {key:"tiger", e:"🐯", name:"호랑이띠", years:"62·74·86·98·10·22", base:80,
      line:"호랑이띠는 크게 벌고 크게 쓰는 스타일. 2027년은 정(丁)화가 불을 밝혀 주니 사람을 통해 들어오는 돈이 유난히 많아요."},
-    {key:"rabbit",e:"🐰", name:"토끼띠", years:"1963·75·87·99·11·23", base:76,
+    {key:"rabbit",e:"🐰", name:"토끼띠", years:"63·75·87·99·11·23", base:76,
      line:"토끼띠는 눈치가 빨라 손해를 잘 피해요. 2027년은 조용히 새는 돈을 막는 해, 구독료만 정리해도 1년에 몇십만 원이 남아요."},
-    {key:"dragon",e:"🐲", name:"용띠",   years:"1964·76·88·00·12·24", base:85,
+    {key:"dragon",e:"🐲", name:"용띠",   years:"64·76·88·00·12·24", base:85,
      line:"용띠는 판을 키우는 재주가 있어요. 2027년은 미토가 용을 받쳐 주는 해라, 미뤄 둔 제안 하나가 제대로 된 수입으로 돌아와요."},
-    {key:"snake", e:"🐍", name:"뱀띠",   years:"1965·77·89·01·13·25", base:79,
+    {key:"snake", e:"🐍", name:"뱀띠",   years:"65·77·89·01·13·25", base:79,
      line:"뱀띠는 계산이 정확해서 손해 보는 일이 드물어요. 2027년은 숨어 있던 재능에 값이 붙는 해, 콘텐츠와 기술이 곧 돈이 돼요."},
-    {key:"horse", e:"🐴", name:"말띠",   years:"1966·78·90·02·14·26", base:77,
+    {key:"horse", e:"🐴", name:"말띠",   years:"66·78·90·02·14·26", base:77,
      line:"말띠는 발이 넓어 돈이 사람을 따라와요. 2027년은 속도를 조금만 늦추면 새는 돈이 확 줄어드는 해예요."},
-    {key:"sheep", e:"🐑", name:"양띠",   years:"1967·79·91·03·15·27", base:88,
+    {key:"sheep", e:"🐑", name:"양띠",   years:"67·79·91·03·15·27", base:88,
      line:"2027년은 양띠의 해예요! 정미년을 정면으로 맞아 재물의 문이 크게 열려요. 다만 물이 넘치면 넘치는 대로 새니, 들어온 만큼 담아 둘 그릇이 필요해요."},
-    {key:"monkey",e:"🐵", name:"원숭이띠", years:"1968·80·92·04·16", base:82,
+    {key:"monkey",e:"🐵", name:"원숭이띠", years:"68·80·92·04·16", base:82,
      line:"원숭이띠는 머리 회전이 빨라 새 수입을 잘 찾아내요. 2027년은 하나를 골라 깊게 파면 그게 간판 수입이 되는 해예요."},
-    {key:"rooster",e:"🐔", name:"닭띠",  years:"1969·81·93·05·17", base:75,
+    {key:"rooster",e:"🐔", name:"닭띠",  years:"69·81·93·05·17", base:75,
      line:"닭띠는 꼼꼼해서 가계부가 손에 붙는 타입. 2027년은 작은 숫자가 쌓여 큰돈이 되는 해, 기록이 곧 재물이에요."},
-    {key:"dog",   e:"🐶", name:"개띠",   years:"1970·82·94·06·18", base:73,
+    {key:"dog",   e:"🐶", name:"개띠",   years:"70·82·94·06·18", base:73,
      line:"개띠는 의리로 쓰는 돈이 많아요. 2027년은 사람에게 쓴 돈이 두 배로 돌아오는 해지만, 보증과 큰 대여는 딱 한 번만요."},
-    {key:"pig",   e:"🐷", name:"돼지띠", years:"1971·83·95·07·19", base:84,
+    {key:"pig",   e:"🐷", name:"돼지띠", years:"71·83·95·07·19", base:84,
      line:"돼지띠는 타고난 복과 재물복이 좋아요. 2027년은 미토와 돼지의 물기운이 어우러져 살림과 먹을거리에서 돈이 도는 해예요."}
   ];
 
@@ -559,7 +570,7 @@ h1 .gold{color:var(--gold)}
     b.className = "z";
     b.type = "button";
     b.setAttribute("data-key", z.key);
-    b.innerHTML = '<span class="e">'+z.e+'</span><span>'+z.name+'</span><span class="y">'+z.years.replace(/·/g," ")+'</span>';
+    b.innerHTML = '<span class="e">'+z.e+'</span><span>'+z.name+'</span><span class="y">'+z.years+'</span>';
     b.addEventListener("click", function(){
       [].forEach.call(grid.children, function(c){ c.classList.remove("sel"); });
       b.classList.add("sel");
@@ -577,7 +588,7 @@ h1 .gold{color:var(--gold)}
     var qi = state.qIndex;
     var q = QUESTIONS[qi];
     var total = QUESTIONS.length;
-    $("qNum").textContent = "STEP "+(qi+1)+" / "+total;
+    $("qNum").textContent = "질문 "+(qi+1)+" / "+total;
     $("qFill").style.width = (34 + ((qi+1)/total)*66) + "%";
     $("qTitle").textContent = q.q;
     var box = $("opts");
@@ -647,7 +658,8 @@ h1 .gold{color:var(--gold)}
     currentResult = r;
 
     $("rEmoji").textContent = r.z.e;
-    $("rZodiac").textContent = r.z.name + " · " + r.z.line;
+    $("rZodiac").textContent = r.z.name;
+    $("rDesc").textContent = r.z.line;
     $("gradeBadge").textContent = r.grade.badge;
     $("gradeSub").textContent = r.grade.sub;
     $("luckColor").innerHTML = '<i class="sw" style="background:'+r.color.hex+';color:'+r.color.hex+'"></i>'+r.color.name;
