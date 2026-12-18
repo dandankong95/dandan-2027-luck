@@ -280,13 +280,11 @@ footer a{color:inherit}
   <section class="screen on" id="intro">
     <div class="hero">
       <svg class="moon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <circle cx="60" cy="60" r="58" stroke="#E2CFA9" stroke-width="1"/>
-        <path d="M74 26a38 38 0 1 0 20 58A44 44 0 0 1 74 26Z" fill="#F3EADB"/>
-        <path d="M74 26a38 38 0 1 0 20 58A44 44 0 0 1 74 26Z" stroke="#B08B4F" stroke-width="1.1"/>
-        <path d="M62 84c4-5 10-8 16-8-2-5-7-8-12-8 2 5 1 11-4 16Z" fill="#B08B4F" opacity=".55"/>
-        <circle cx="36" cy="40" r="1.6" fill="#B08B4F"/>
-        <circle cx="30" cy="58" r="1.2" fill="#B08B4F"/>
-        <circle cx="40" cy="72" r="1" fill="#B08B4F"/>
+        <circle cx="60" cy="60" r="57" stroke="#E2CFA9" stroke-width="1"/>
+        <path d="M66 18a42 42 0 1 0 0 84 34 34 0 1 1 0-84Z" fill="#EFE2C8" stroke="#B08B4F" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="34" cy="34" r="2" fill="#B08B4F"/>
+        <circle cx="26" cy="62" r="1.4" fill="#B08B4F"/>
+        <circle cx="40" cy="88" r="1.2" fill="#B08B4F"/>
       </svg>
       <p class="kicker">2027 Fortune &amp; Love Quiz</p>
       <h1>2027 나의<br><em>재물·연애운</em> 성향 테스트</h1>
@@ -644,14 +642,25 @@ footer a{color:inherit}
     $("rMatch").textContent = t.match;
     $("rGood").textContent = t.good;
     $("rWarn").textContent = t.warn;
-    $("mVal").textContent = t.money + "%";
-    $("lVal").textContent = t.love + "%";
+    var pts = 0, i;
+    for (i = 0; i < answers.length; i++){
+      if (typeof answers[i] !== "number") continue;
+      var o = QUESTIONS[i].opts[answers[i]];
+      if (o.a === currentType) pts += 2;
+      else if (o.b === currentType) pts += 1;
+    }
+    var adjust = Math.max(-6, Math.min(8, Math.round((pts - 9) * 1.1)));
+    var mScore = Math.max(41, Math.min(97, t.money + adjust));
+    var lScore = Math.max(41, Math.min(97, t.love + Math.round(adjust * 0.6)));
+    t._m = mScore; t._l = lScore;
+    $("mVal").textContent = mScore + "%";
+    $("lVal").textContent = lScore + "%";
     $("mBar").style.width = "0%";
     $("lBar").style.width = "0%";
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
-        $("mBar").style.width = t.money + "%";
-        $("lBar").style.width = t.love + "%";
+        $("mBar").style.width = (t._m || t.money) + "%";
+        $("lBar").style.width = (t._l || t.love) + "%";
       });
     });
   }
@@ -699,19 +708,14 @@ footer a{color:inherit}
     ctx.fillText("2027 FORTUNE & LOVE", W / 2, 140);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    // moon
-    ctx.save();
+    // ring + emoji
     ctx.beginPath();
-    ctx.arc(W / 2, 268, 78, 0, Math.PI * 2);
-    ctx.fillStyle = "#F1E6D3"; ctx.fill();
-    ctx.beginPath();
-    ctx.arc(W / 2 + 30, 246, 66, 0, Math.PI * 2);
-    ctx.fillStyle = "#F9F5EC"; ctx.fill();
-    ctx.restore();
-
-    // emoji
-    ctx.font = '64px "Noto Color Emoji", "Apple Color Emoji", sans-serif';
-    ctx.fillText(t.emoji, W / 2, 290);
+    ctx.arc(W / 2, 268, 88, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(176,139,79,.55)";
+    ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = '92px "Noto Color Emoji", "Apple Color Emoji", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText(t.emoji, W / 2, 300);
 
     // type
     ctx.fillStyle = "#8C8578";
@@ -735,8 +739,8 @@ footer a{color:inherit}
     // bars
     var bx = 150, bw = W - 300, by = 700;
     var rows = [
-      {label: "재물운", val: t.money, color: "#B08B4F", from: "#EADFC6"},
-      {label: "연애운", val: t.love, color: "#C08A8F", from: "#EED8D9"}
+      {label: "재물운", val: (t._m || t.money), color: "#B08B4F", from: "#EADFC6"},
+      {label: "연애운", val: (t._l || t.love), color: "#C08A8F", from: "#EED8D9"}
     ];
     rows.forEach(function(r, i){
       var y = by + i * 128;
