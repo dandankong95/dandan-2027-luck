@@ -708,8 +708,12 @@ footer a{color:inherit}
     ctx.fillText("2027 FORTUNE & LOVE", W / 2, 140);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    // emoji
-    ctx.font = '96px "Noto Color Emoji", "Apple Color Emoji", sans-serif';
+    // emoji in a thin ring
+    ctx.beginPath();
+    ctx.arc(W / 2, 268, 88, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(176,139,79,.45)";
+    ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = '94px "Noto Color Emoji", "Apple Color Emoji", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText(t.emoji, W / 2, 300);
     ctx.fillStyle = "rgba(176,139,79,.45)";
